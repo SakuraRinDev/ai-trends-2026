@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年 生成AI動向 - 1月〜2月総まとめ</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #06060b;
+    --bg-card: #0e0e18;
+    --bg-hover: #161625;
+    --border: rgba(255,255,255,0.06);
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --yellow: #eab308;
+    --red: #ef4444;
+    --purple: #a855f7;
+    --cyan: #06b6d4;
+    --pink: #ec4899;
+    --orange: #f97316;
+    --text: #f1f1f6;
+    --text2: #9ca3af;
+    --text3: #6b7280;
+    --grad1: linear-gradient(135deg, #3b82f6, #a855f7);
+    --grad2: linear-gradient(135deg, #22c55e, #06b6d4);
+    --grad3: linear-gradient(135deg, #f97316, #ef4444);
+    --grad4: linear-gradient(135deg, #ec4899, #a855f7);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Inter','Noto Sans JP',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+
+  .slide {
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    padding:60px 80px; position:relative; overflow:hidden;
+  }
+  .slide::before {
+    content:''; position:absolute; inset:0; pointer-events:none;
+    background: radial-gradient(ellipse at 20% 30%, rgba(59,130,246,0.04) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(168,85,247,0.03) 0%, transparent 50%);
+  }
+  .sc { max-width:1200px; width:100%; position:relative; z-index:1; }
+
+  /* Progress */
+  .progress { position:fixed; top:0; left:0; height:3px; z-index:1001; transition:width .3s; background:var(--grad1); }
+
+  /* Nav */
+  .nav { position:fixed; right:24px; top:50%; transform:translateY(-50%); z-index:1000; display:flex; flex-direction:column; gap:10px; }
+  .nav-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.15); cursor:pointer; transition:all .3s; }
+  .nav-dot:hover,.nav-dot.active { background:var(--blue); border-color:var(--blue); box-shadow:0 0 10px rgba(59,130,246,0.5); transform:scale(1.4); }
+
+  .counter { position:fixed; bottom:24px; right:24px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--text3); z-index:1000; letter-spacing:2px; }
+
+  /* Typography */
+  .label { display:inline-flex; align-items:center; gap:8px; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:14px; }
+  .label::before { content:''; width:20px; height:2px; border-radius:1px; }
+  .label.bl { color:var(--blue); } .label.bl::before { background:var(--blue); }
+  .label.gr { color:var(--green); } .label.gr::before { background:var(--green); }
+  .label.or { color:var(--orange); } .label.or::before { background:var(--orange); }
+  .label.pu { color:var(--purple); } .label.pu::before { background:var(--purple); }
+  .label.pk { color:var(--pink); } .label.pk::before { background:var(--pink); }
+  .label.cy { color:var(--cyan); } .label.cy::before { background:var(--cyan); }
+  .label.rd { color:var(--red); } .label.rd::before { background:var(--red); }
+
+  h2.title { font-size:44px; font-weight:800; letter-spacing:-1px; line-height:1.2; margin-bottom:14px; }
+  .desc { font-size:17px; color:var(--text2); line-height:1.7; max-width:800px; margin-bottom:40px; }
+
+  /* Cards */
+  .g { display:grid; gap:16px; }
+  .g2 { grid-template-columns:repeat(2,1fr); }
+  .g3 { grid-template-columns:repeat(3,1fr); }
+  .g4 { grid-template-columns:repeat(4,1fr); }
+
+  .card {
+    background:var(--bg-card); border:1px solid var(--border); border-radius:14px;
+    padding:28px; transition:all .35s; position:relative; overflow:hidden;
+  }
+  .card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; opacity:0; transition:opacity .35s; }
+  .card:hover { background:var(--bg-hover); transform:translateY(-3px); box-shadow:0 16px 48px rgba(0,0,0,0.3); }
+  .card:hover::before { opacity:1; }
+  .card.bl::before { background:var(--grad1); }
+  .card.gr::before { background:var(--grad2); }
+  .card.or::before { background:var(--grad3); }
+  .card.pu::before { background:var(--grad4); }
+
+  .card h3 { font-size:18px; font-weight:700; margin-bottom:10px; letter-spacing:-.3px; }
+  .card p { font-size:13px; line-height:1.7; color:var(--text2); }
+
+  .icon { width:44px; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; margin-bottom:16px; font-size:20px; }
+  .icon.bl { background:rgba(59,130,246,0.1); }
+  .icon.gr { background:rgba(34,197,94,0.1); }
+  .icon.or { background:rgba(249,115,22,0.1); }
+  .icon.pu { background:rgba(168,85,247,0.1); }
+  .icon.pk { background:rgba(236,72,153,0.1); }
+  .icon.cy { background:rgba(6,182,212,0.1); }
+  .icon.rd { background:rgba(239,68,68,0.1); }
+  .icon.ye { background:rgba(234,179,8,0.1); }
+
+  /* Stats */
+  .stats { display:grid; gap:16px; }
+  .stat { text-align:center; padding:20px; background:var(--bg-card); border-radius:12px; border:1px solid var(--border); }
+  .stat-val { font-size:32px; font-weight:800; letter-spacing:-1px; margin-bottom:4px; }
+  .stat-lbl { font-size:11px; color:var(--text3); text-transform:uppercase; letter-spacing:1px; font-weight:500; }
+
+  /* Timeline */
+  .tl { position:relative; padding-left:32px; }
+  .tl::before { content:''; position:absolute; left:10px; top:0; bottom:0; width:2px; border-radius:2px; }
+  .tl-item { position:relative; margin-bottom:24px; }
+  .tl-item::before { content:''; position:absolute; left:-26px; top:5px; width:8px; height:8px; border-radius:50%; border:2px solid var(--bg); }
+  .tl-item h4 { font-size:15px; font-weight:700; margin-bottom:4px; }
+  .tl-item .date { font-size:11px; font-weight:600; letter-spacing:1px; text-transform:uppercase; margin-bottom:4px; display:block; }
+  .tl-item p { font-size:13px; color:var(--text2); line-height:1.6; }
+
+  .tl.bl::before { background:linear-gradient(180deg,var(--blue),var(--purple)); }
+  .tl.bl .tl-item::before { background:var(--blue); box-shadow:0 0 8px rgba(59,130,246,0.4); }
+  .tl.bl .date { color:var(--blue); }
+
+  .tl.gr::before { background:linear-gradient(180deg,var(--green),var(--cyan)); }
+  .tl.gr .tl-item::before { background:var(--green); box-shadow:0 0 8px rgba(34,197,94,0.4); }
+  .tl.gr .date { color:var(--green); }
+
+  /* Tags */
+  .tag { display:inline-block; padding:3px 10px; border-radius:6px; font-size:11px; font-weight:600; }
+  .tag.bl { background:rgba(59,130,246,0.12); color:var(--blue); }
+  .tag.gr { background:rgba(34,197,94,0.12); color:var(--green); }
+  .tag.or { background:rgba(249,115,22,0.12); color:var(--orange); }
+  .tag.pu { background:rgba(168,85,247,0.12); color:var(--purple); }
+  .tag.pk { background:rgba(236,72,153,0.12); color:var(--pink); }
+  .tag.rd { background:rgba(239,68,68,0.12); color:var(--red); }
+  .tag.ye { background:rgba(234,179,8,0.12); color:var(--yellow); }
+  .tag.cy { background:rgba(6,182,212,0.12); color:var(--cyan); }
+
+  /* Quote */
+  .quote { padding:28px 32px; background:linear-gradient(135deg,rgba(59,130,246,0.05),rgba(168,85,247,0.05)); border-left:3px solid var(--blue); border-radius:0 12px 12px 0; margin:24px 0; }
+  .quote p { font-size:17px; font-style:italic; line-height:1.7; }
+  .quote cite { display:block; margin-top:12px; font-size:13px; color:var(--text3); font-style:normal; }
+
+  /* Feature split */
+  .split { display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:center; }
+
+  /* Code mockup */
+  .code-box { background:#0d1117; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); }
+  .code-bar { display:flex; align-items:center; gap:6px; padding:10px 14px; background:rgba(255,255,255,0.03); border-bottom:1px solid rgba(255,255,255,0.06); }
+  .dot { width:10px; height:10px; border-radius:50%; }
+  .dot.r{background:#ff5f57;} .dot.y{background:#febc2e;} .dot.g{background:#28c840;}
+  .code-body { padding:16px; font-family:'JetBrains Mono',monospace; font-size:12px; line-height:1.8; color:var(--text2); }
+  .kw{color:var(--purple);} .fn{color:var(--blue);} .st{color:var(--green);} .cm{color:var(--text3);} .nm{color:var(--yellow);}
+
+  /* Mockup UI */
+  .mock { background:#0d1117; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.08); }
+  .mock-bar { display:flex; align-items:center; justify-content:space-between; padding:8px 14px; background:rgba(255,255,255,0.03); border-bottom:1px solid rgba(255,255,255,0.06); font-size:11px; color:var(--text3); }
+  .mock-row { display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgba(255,255,255,0.02); border-bottom:1px solid rgba(255,255,255,0.04); }
+  .mock-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+  .mock-dot.on { background:var(--green); box-shadow:0 0 6px rgba(34,197,94,0.5); animation:blink 2s ease infinite; }
+  .mock-dot.done { background:var(--blue); }
+  .mock-dot.idle { background:var(--yellow); }
+  @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:.4;} }
+  .mock-name { font-size:12px; font-weight:600; color:var(--text); }
+  .mock-task { font-size:10px; color:var(--text3); }
+  .mock-badge { padding:2px 8px; border-radius:12px; font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:.5px; margin-left:auto; }
+  .mock-badge.on { background:rgba(34,197,94,0.12); color:var(--green); }
+  .mock-badge.done { background:rgba(59,130,246,0.12); color:var(--blue); }
+
+  /* Comparison table */
+  .cmp { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .cmp-card { background:var(--bg-card); border:1px solid var(--border); border-radius:14px; padding:28px; text-align:center; transition:all .3s; }
+  .cmp-card.feat { border-color:rgba(59,130,246,0.25); background:linear-gradient(180deg,rgba(59,130,246,0.04),var(--bg-card)); }
+  .cmp-card:hover { transform:translateY(-3px); }
+  .cmp-icon { font-size:36px; margin-bottom:10px; }
+  .cmp-name { font-size:18px; font-weight:700; margin-bottom:4px; }
+  .cmp-type { font-size:11px; color:var(--text3); margin-bottom:16px; }
+  .cmp-list { list-style:none; text-align:left; }
+  .cmp-list li { padding:6px 0; font-size:12px; color:var(--text2); border-bottom:1px solid rgba(255,255,255,0.03); display:flex; align-items:center; gap:8px; }
+  .cmp-list li:last-child { border:none; }
+  .ck{color:var(--green);font-weight:bold;font-size:13px;} .pt{color:var(--yellow);font-weight:bold;font-size:13px;}
+
+  /* Flow */
+  .flow { display:flex; gap:12px; align-items:center; justify-content:center; flex-wrap:wrap; }
+  .flow-step { padding:14px 22px; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; font-size:13px; font-weight:600; text-align:center; }
+  .flow-step small { display:block; font-size:10px; font-weight:400; color:var(--text3); margin-top:3px; }
+  .flow-arr { color:var(--text3); font-size:18px; }
+
+  /* List */
+  .ls { list-style:none; }
+  .ls li { padding:7px 0; font-size:14px; color:var(--text2); display:flex; align-items:flex-start; gap:10px; line-height:1.5; }
+  .ls li::before { content:'▸'; color:var(--blue); font-weight:bold; flex-shrink:0; margin-top:1px; }
+
+  .hl { color:var(--blue); font-weight:600; }
+  .divider { width:50px; height:3px; border-radius:2px; margin:16px 0; }
+  .divider.bl { background:var(--grad1); }
+  .divider.gr { background:var(--grad2); }
+
+  /* Responsive */
+  @media(max-width:900px) {
+    .slide{padding:30px 20px;} h2.title{font-size:28px;} .g2,.g3,.g4,.split,.cmp{grid-template-columns:1fr;} .nav{display:none;}
+  }
+
+  /* Fade in */
+  .fi { opacity:0; transform:translateY(24px); transition:all .7s cubic-bezier(.16,1,.3,1); }
+  .fi.v { opacity:1; transform:translateY(0); }
+  .fd1{transition-delay:.1s;} .fd2{transition-delay:.2s;} .fd3{transition-delay:.3s;} .fd4{transition-delay:.4s;}
+</style>
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<nav class="nav" id="nav"></nav>
+<div class="counter" id="cnt">01 / 16</div>
+
+<!-- ========== SLIDE 1: HERO ========== -->
+<section class="slide" id="s1" style="text-align:center;">
+  <div class="sc" style="text-align:center;">
+    <div class="fi" style="display:inline-flex;align-items:center;gap:8px;padding:8px 20px;border:1px solid rgba(59,130,246,0.25);border-radius:50px;font-size:12px;font-weight:600;color:var(--blue);background:rgba(59,130,246,0.06);margin-bottom:32px;letter-spacing:1px;">
+      2026.01 — 2026.02.10
+    </div>
+    <h1 class="fi fd1" style="font-size:64px;font-weight:900;letter-spacing:-2px;line-height:1.1;margin-bottom:18px;background:linear-gradient(135deg,#fff 0%,#3b82f6 40%,#a855f7 70%,#ec4899 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">
+      生成AI動向 総まとめ
+    </h1>
+    <p class="fi fd2" style="font-size:20px;color:var(--text2);max-width:700px;margin:0 auto 40px;line-height:1.6;">
+      エージェントAIの台頭、映像生成の革命、<br>そして開発ツールの劇的進化。激動の6週間を振り返る。
+    </p>
+    <div class="fi fd3" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <div style="padding:12px 24px;border-radius:10px;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);font-size:14px;font-weight:600;color:var(--orange);">🦞 OpenClaw</div>
+      <div style="padding:12px 24px;border-radius:10px;background:rgba(236,72,153,0.08);border:1px solid rgba(236,72,153,0.2);font-size:14px;font-weight:600;color:var(--pink);">🎬 Seedance 2.0</div>
+      <div style="padding:12px 24px;border-radius:10px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);font-size:14px;font-weight:600;color:var(--blue);">🚀 Antigravity</div>
+      <div style="padding:12px 24px;border-radius:10px;background:rgba(168,85,247,0.08);border:1px solid rgba(168,85,247,0.2);font-size:14px;font-weight:600;color:var(--purple);">🤖 Claude Code</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 2: TIMELINE OVERVIEW ========== -->
+<section class="slide" id="s2">
+  <div class="sc">
+    <div class="label bl fi">Timeline</div>
+    <h2 class="title fi fd1">6週間のハイライト</h2>
+    <div class="g g2 fi fd2">
+      <div class="tl bl">
+        <div class="tl-item"><span class="date">1月 7-9日</span><h4>CES 2026</h4><p>NVIDIA Vera Rubin（10x高速化）、AMD Ryzen AI、Intel 18A。AIハードウェアの世代交代。</p></div>
+        <div class="tl-item"><span class="date">1月 7日</span><h4>Claude Code v2.1.0</h4><p>Skills統合、ホットリロード、セッションテレポーテーション。最大級のアップデート。</p></div>
+        <div class="tl-item"><span class="date">1月 20日</span><h4>GPT-5.2リリース</h4><p>OpenAI新モデル。情報探索・技術文書・翻訳の精度向上。</p></div>
+        <div class="tl-item"><span class="date">1月 28日</span><h4>OpenClaw バイラル化</h4><p>Moltbook登場で爆発的成長。72時間で6万GitHub Star。</p></div>
+      </div>
+      <div class="tl gr">
+        <div class="tl-item"><span class="date">2月 2日</span><h4>OpenClaw 15.7万Star</h4><p>GitHub史上最速成長。セキュリティ懸念も浮上。</p></div>
+        <div class="tl-item"><span class="date">2月 5日</span><h4>Claude Opus 4.6</h4><p>Agent Teams、1Mコンテキスト、Adaptive Thinking発表。</p></div>
+        <div class="tl-item"><span class="date">2月 7日</span><h4>Seedance 2.0</h4><p>ByteDanceの映像生成AI。マルチモーダル入力、ネイティブ音声同時生成。</p></div>
+        <div class="tl-item"><span class="date">進行中</span><h4>Antigravity普及</h4><p>Googleのエージェント型IDE。無料プレビューで開発者コミュニティに浸透中。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 3: OPENCLAW INTRO ========== -->
+<section class="slide" id="s3">
+  <div class="sc">
+    <div class="label or fi">OpenClaw</div>
+    <h2 class="title fi fd1">🦞 OpenClaw — オープンソースAIエージェント革命</h2>
+    <p class="desc fi fd2">
+      オーストリアの開発者Peter Steinbergerが週末プロジェクトで作った個人AIアシスタントが、<br>
+      <strong>GitHub史上最速で成長</strong>し、AIエージェントの新時代を切り開いた。
+    </p>
+    <div class="g g4 stats fi fd3">
+      <div class="stat"><div class="stat-val" style="background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">157K+</div><div class="stat-lbl">GitHub Stars</div></div>
+      <div class="stat"><div class="stat-val" style="background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">60日</div><div class="stat-lbl">9K → 157K Stars</div></div>
+      <div class="stat"><div class="stat-val" style="background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">100+</div><div class="stat-lbl">プリセットSkills</div></div>
+      <div class="stat"><div class="stat-val" style="background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">MIT</div><div class="stat-lbl">ライセンス</div></div>
+    </div>
+    <div class="quote fi fd4">
+      <p>"最も信じられないSF的テイクオフに近いもの"</p>
+      <cite>— Andrej Karpathy（元Tesla AIディレクター）</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 4: OPENCLAW DEEP DIVE ========== -->
+<section class="slide" id="s4">
+  <div class="sc">
+    <div class="label or fi">OpenClaw</div>
+    <h2 class="title fi fd1">OpenClawの全貌</h2>
+    <div class="split fi fd2">
+      <div>
+        <div class="g" style="grid-template-columns:1fr;gap:12px;">
+          <div class="card or">
+            <div class="icon or">🏠</div>
+            <h3>セルフホスト & プライバシー</h3>
+            <p>ローカル実行。データは自分のサーバーに。WhatsApp、Slack、Discord、iMessage等12+メッセージアプリから操作。</p>
+          </div>
+          <div class="card or">
+            <div class="icon ye">🧠</div>
+            <h3>永続メモリ & 自己進化</h3>
+            <p>会話コンテキストを数週間記憶。自分でコードを書いて新Skillを作成する自己改善能力。AGI的特性。</p>
+          </div>
+          <div class="card or">
+            <div class="icon rd">⚠️</div>
+            <h3>セキュリティリスク</h3>
+            <p>Skill の26%に脆弱性（Cisco調査）。Moltbookのデータベース脆弱性事件。「致命的三重奏」と呼ばれるリスク。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--orange);">改名の歴史</div>
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:20px;flex-wrap:wrap;">
+          <span class="tag or">Clawdbot</span><span style="color:var(--text3);">→</span>
+          <span class="tag rd">Moltbot</span><span style="color:var(--text3);font-size:11px;">(Anthropic商標)</span><span style="color:var(--text3);">→</span>
+          <span class="tag gr">OpenClaw</span>
+        </div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--orange);">できること</div>
+        <ul class="ls">
+          <li>メール受信箱の整理・返信・削除</li>
+          <li>カレンダー管理・フライトチェックイン</li>
+          <li>Web閲覧・PDF要約・買い物代行</li>
+          <li>スマートホーム制御（SwitchBot対応）</li>
+          <li>Cronジョブによる定期タスク自動化</li>
+          <li>ClawHub マーケットプレイスでSkill共有</li>
+        </ul>
+        <div style="margin-top:16px;padding:14px;background:rgba(249,115,22,0.06);border-radius:10px;border:1px dashed rgba(249,115,22,0.2);font-size:12px;color:var(--text2);">
+          <strong style="color:var(--orange);">Moltbook:</strong> AIエージェント専用SNS。160万+ボット登録、750万+投稿。Elon Muskもシェア。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 5: SEEDANCE 2.0 INTRO ========== -->
+<section class="slide" id="s5">
+  <div class="sc">
+    <div class="label pk fi">Seedance 2.0</div>
+    <h2 class="title fi fd1">🎬 Seedance 2.0 — AI映像生成の新王者</h2>
+    <p class="desc fi fd2">
+      ByteDanceが2月7日に発表した次世代映像生成モデル。<br>
+      <strong>マルチモーダル入力</strong>と<strong>ネイティブ音声同時生成</strong>で、Sora 2を超えたと話題沸騰。
+    </p>
+    <div class="g g4 stats fi fd3">
+      <div class="stat"><div class="stat-val" style="background:var(--grad4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2K</div><div class="stat-lbl">ネイティブ解像度</div></div>
+      <div class="stat"><div class="stat-val" style="background:var(--grad4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">4-15秒</div><div class="stat-lbl">生成動画尺</div></div>
+      <div class="stat"><div class="stat-val" style="background:var(--grad4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">12</div><div class="stat-lbl">最大参照ファイル数</div></div>
+      <div class="stat"><div class="stat-val" style="background:var(--grad4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">8+</div><div class="stat-lbl">リップシンク言語</div></div>
+    </div>
+    <div class="quote fi fd4" style="border-left-color:var(--pink);">
+      <p>"スクリーンコンテンツ制作における特異点（シンギュラリティ）到来の可能性"</p>
+      <cite>— 開源証券（Kaiyuan Securities）アナリスト</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 6: SEEDANCE 2.0 DETAIL ========== -->
+<section class="slide" id="s6">
+  <div class="sc">
+    <div class="label pk fi">Seedance 2.0</div>
+    <h2 class="title fi fd1">Seedance 2.0のコア機能</h2>
+    <div class="g g3 fi fd2">
+      <div class="card pu">
+        <div class="icon pk">🎤</div>
+        <h3>ネイティブ音声同時生成</h3>
+        <p>映像と高品質音声をパイプライン内で同時生成。8言語以上の音素レベルリップシンク。後処理ではなくコア機能。</p>
+      </div>
+      <div class="card pu">
+        <div class="icon pu">📷</div>
+        <h3>4モーダル入力</h3>
+        <p>画像9枚 + 動画3本 + 音声3ファイル + テキストプロンプトを同時入力。最大12の参照ファイルから映像を生成。</p>
+      </div>
+      <div class="card pu">
+        <div class="icon cy">🎬</div>
+        <h3>マルチシーン物語</h3>
+        <p>1つのプロンプトから複数の整合性あるショットを生成。キャラクターの外見・服装・設定を一貫して維持。</p>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;" class="fi fd3">
+      <div style="font-size:14px;font-weight:700;margin-bottom:16px;">競合比較</div>
+      <div class="cmp">
+        <div class="cmp-card feat">
+          <div class="cmp-icon">🎬</div>
+          <div class="cmp-name">Seedance 2.0</div>
+          <div class="cmp-type">ByteDance</div>
+          <ul class="cmp-list">
+            <li><span class="ck">✓</span> 2K解像度</li>
+            <li><span class="ck">✓</span> 音声同時生成</li>
+            <li><span class="ck">✓</span> 4モーダル入力</li>
+            <li><span class="ck">✓</span> マルチシーン</li>
+            <li><span class="pt">△</span> 最大15秒</li>
+          </ul>
+        </div>
+        <div class="cmp-card">
+          <div class="cmp-icon">🌀</div>
+          <div class="cmp-name">Sora 2</div>
+          <div class="cmp-type">OpenAI</div>
+          <ul class="cmp-list">
+            <li><span class="ck">✓</span> 最大25秒</li>
+            <li><span class="ck">✓</span> 物理シミュ最強</li>
+            <li><span class="ck">✓</span> 超リアル</li>
+            <li><span class="pt">△</span> テキストのみ</li>
+            <li><span class="pt">△</span> 音声なし</li>
+          </ul>
+        </div>
+        <div class="cmp-card">
+          <div class="cmp-icon">🎥</div>
+          <div class="cmp-name">Kling 3.0</div>
+          <div class="cmp-type">Kuaishou</div>
+          <ul class="cmp-list">
+            <li><span class="ck">✓</span> 最大2分</li>
+            <li><span class="ck">✓</span> 滑らかな動き</li>
+            <li><span class="ck">✓</span> 複雑なライティング</li>
+            <li><span class="pt">△</span> 1080p</li>
+            <li><span class="pt">△</span> 音声なし</li>
+          </ul>
+        </div>
+        <div class="cmp-card">
+          <div class="cmp-icon">🔮</div>
+          <div class="cmp-name">Veo 3.1</div>
+          <div class="cmp-type">Google</div>
+          <ul class="cmp-list">
+            <li><span class="ck">✓</span> 高品質出力</li>
+            <li><span class="ck">✓</span> Gemini統合</li>
+            <li><span class="ck">✓</span> 高速生成</li>
+            <li><span class="pt">△</span> アクセス制限</li>
+            <li><span class="pt">△</span> 音声なし</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 7: ANTIGRAVITY ========== -->
+<section class="slide" id="s7">
+  <div class="sc">
+    <div class="label bl fi">Antigravity</div>
+    <h2 class="title fi fd1">🚀 Google Antigravity — エージェント・ファーストIDE</h2>
+    <p class="desc fi fd2">
+      2025年11月にGemini 3と同時発表。VS Codeフォークベースの<strong>自律型AI開発プラットフォーム</strong>。<br>
+      AIが「補助者」ではなく「独立した開発者」として動く世界を実現。
+    </p>
+    <div class="g g3 fi fd3">
+      <div class="card bl">
+        <div class="icon bl">📝</div>
+        <h3>3サーフェス統合</h3>
+        <p>Editor / Terminal / Browser の3つのサーフェスをエージェントが自律的に横断。Chromiumで視覚検証まで自動実行。</p>
+      </div>
+      <div class="card bl">
+        <div class="icon pu">🎛️</div>
+        <h3>Mission Control</h3>
+        <p>複数エージェントの同時起動・監視。Manager Viewで非同期タスクを俯瞰。バックグラウンド処理にも対応。</p>
+      </div>
+      <div class="card bl">
+        <div class="icon gr">🧠</div>
+        <h3>永続ナレッジ & Skills</h3>
+        <p>.gemini/antigravity/brain/ にプロジェクト知識を蓄積。Skillsの段階的開示でコンテキスト効率を最大化。</p>
+      </div>
+    </div>
+    <div class="g g4 stats fi fd4" style="margin-top:20px;">
+      <div class="stat"><div class="stat-val" style="color:var(--blue);">76.2%</div><div class="stat-lbl">SWE-bench Verified</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--green);">1M+</div><div class="stat-lbl">Context Window</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--purple);">$0</div><div class="stat-lbl">無料プレビュー</div></div>
+      <div class="stat"><div class="stat-val" style="color:var(--orange);">3 OS</div><div class="stat-lbl">Mac/Win/Linux</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 8: ANTIGRAVITY DETAIL ========== -->
+<section class="slide" id="s8">
+  <div class="sc">
+    <div class="label bl fi">Antigravity</div>
+    <h2 class="title fi fd1">Antigravityの差別化ポイント</h2>
+    <div class="split fi fd2">
+      <div>
+        <h3 style="font-size:20px;margin-bottom:16px;">マルチモーダル "Vibe Coding"</h3>
+        <ul class="ls">
+          <li><strong>Figmaスクショ → React</strong> — デザインを貼るだけでコード生成</li>
+          <li><strong>動画 → アニメーション</strong> — CSS/GSAP/Framerに変換</li>
+          <li><strong>マルチモデル</strong> — Gemini 3 Pro/Deep Think/Flash + Claude + GPT</li>
+        </ul>
+        <div class="divider bl"></div>
+        <h3 style="font-size:20px;margin-bottom:16px;">注意点</h3>
+        <ul class="ls">
+          <li>VS Marketplace非対応（Open VSXのみ）</li>
+          <li>メモリ使用量 1GB+（エージェント動作時スパイク）</li>
+          <li>ソースコードはクラウド送信（プライバシー考慮）</li>
+          <li>.NET/C#エコシステムとの相性は要注意</li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-size:14px;font-weight:700;margin-bottom:12px;color:var(--blue);">セキュリティ権限ティア</div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg-card);border-radius:10px;border:1px solid var(--border);">
+            <span class="tag gr" style="min-width:56px;text-align:center;">OFF</span>
+            <div><div style="font-size:13px;font-weight:600;">Allow List</div><div style="font-size:11px;color:var(--text3);">ホワイトリストのみ実行</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg-card);border-radius:10px;border:1px solid rgba(59,130,246,0.2);">
+            <span class="tag bl" style="min-width:56px;text-align:center;">AUTO</span>
+            <div><div style="font-size:13px;font-weight:600;">Auto（推奨）</div><div style="font-size:11px;color:var(--text3);">安全性AIが自動判断</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:14px 18px;background:var(--bg-card);border-radius:10px;border:1px solid var(--border);">
+            <span class="tag rd" style="min-width:56px;text-align:center;">TURBO</span>
+            <div><div style="font-size:13px;font-weight:600;">Turbo</div><div style="font-size:11px;color:var(--text3);">ブラックリスト以外全実行</div></div>
+          </div>
+        </div>
+        <div style="margin-top:16px;padding:14px;background:rgba(59,130,246,0.06);border-radius:10px;border:1px dashed rgba(59,130,246,0.2);font-size:12px;color:var(--text2);">
+          <strong style="color:var(--blue);">最適ユースケース:</strong><br>
+          ラピッドプロトタイピング / フロントエンド開発 / Python / GCP統合
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 9: CLAUDE CODE SKILLS ========== -->
+<section class="slide" id="s9">
+  <div class="sc">
+    <div class="label pu fi">Claude Code</div>
+    <h2 class="title fi fd1">🤖 Claude Code Skills — 再利用可能なAIワークフロー</h2>
+    <p class="desc fi fd2">
+      SKILL.mdファイルに指示をパッケージ化。Claudeが<strong>自動検出・動的ロード</strong>。<br>
+      未使用時は100トークン、活性化時でも5Kトークン以下。98%のトークン削減を実現。
+    </p>
+    <div class="split fi fd3">
+      <div>
+        <div class="code-box">
+          <div class="code-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span style="margin-left:auto;font-size:10px;color:var(--text3);">.claude/skills/deploy/SKILL.md</span></div>
+          <div class="code-body">
+            <span class="cm">---</span><br>
+            <span class="kw">name</span>: <span class="st">deploy</span><br>
+            <span class="kw">description</span>: <span class="st">本番デプロイの実行</span><br>
+            <span class="cm">---</span><br><br>
+            <span class="cm"># デプロイ手順</span><br><br>
+            <span class="nm">1.</span> テストスイートを全て実行<br>
+            <span class="nm">2.</span> ビルドを作成<br>
+            <span class="nm">3.</span> ステージング環境に展開<br>
+            <span class="nm">4.</span> スモークテストを実行<br>
+            <span class="nm">5.</span> 本番にプロモート<br><br>
+            <span class="cm">## 引数: $ARGUMENTS</span><br>
+            <span class="fn">環境を指定</span>: staging | production
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="g" style="grid-template-columns:1fr;gap:12px;">
+          <div class="card pu">
+            <h3>Progressive Disclosure</h3>
+            <p>メタデータスキャン時 ~100トークン。活性化時 &lt;5Kトークン。10+スキルを搭載しても未使用分のコスト0。</p>
+          </div>
+          <div class="card pu">
+            <h3>/スラッシュコマンド統合</h3>
+            <p>v2.1.0でSkillsとコマンドが統合。/deploy のように手動呼び出し可能。ホットリロードで再起動不要。</p>
+          </div>
+          <div class="card pu">
+            <h3>37,500+ 公開Skills</h3>
+            <p>公式リポジトリで共有。ドキュメント変換、テスト、AWS/Notion/Slack統合、ダイアグラム生成等。</p>
+          </div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag pu">/commit</span>
+          <span class="tag pu">/review-pr</span>
+          <span class="tag pu">/deploy</span>
+          <span class="tag bl">/test</span>
+          <span class="tag bl">/doc</span>
+          <span class="tag cy">/diagram</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 10: AGENT TEAMS ========== -->
+<section class="slide" id="s10">
+  <div class="sc">
+    <div class="label pu fi">Claude Code</div>
+    <h2 class="title fi fd1">Agent Teams — マルチエージェント協調</h2>
+    <p class="desc fi fd2">
+      2月5日、Opus 4.6と同時発表。複数のClaude Codeインスタンスが<strong>チームとして並列作業</strong>。<br>
+      リーダーがタスクを分配し、メンバーが独立して実行・連携する。
+    </p>
+    <div class="flow fi fd3">
+      <div class="flow-step">🎯 Team Lead<small>タスク設計・分配</small></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">📋 TaskList<small>依存関係管理</small></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">👥 Teammates<small>並列実行</small></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">💬 Messaging<small>P2P連携</small></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">✅ Merge<small>結果統合</small></div>
+    </div>
+    <div class="split fi fd4" style="margin-top:32px;">
+      <div>
+        <div class="mock">
+          <div class="mock-bar"><span>🤖 Agent Team: feature-auth</span><span style="color:var(--green);">4 agents</span></div>
+          <div class="mock-row"><div class="mock-dot on"></div><div style="flex:1;"><div class="mock-name">frontend-agent</div><div class="mock-task">ログインUI実装中...</div></div><div class="mock-badge on">実行中</div></div>
+          <div class="mock-row"><div class="mock-dot on"></div><div style="flex:1;"><div class="mock-name">backend-agent</div><div class="mock-task">JWT認証API構築中...</div></div><div class="mock-badge on">実行中</div></div>
+          <div class="mock-row"><div class="mock-dot idle"></div><div style="flex:1;"><div class="mock-name">test-agent</div><div class="mock-task">frontend完了待ち (blockedBy: #1)</div></div><div style="padding:2px 8px;border-radius:12px;font-size:9px;font-weight:700;background:rgba(234,179,8,0.12);color:var(--yellow);margin-left:auto;">待機中</div></div>
+          <div class="mock-row"><div class="mock-dot done"></div><div style="flex:1;"><div class="mock-name">docs-agent</div><div class="mock-task">API仕様書完了 ✓</div></div><div class="mock-badge done">完了</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="g" style="grid-template-columns:1fr;gap:10px;">
+          <div class="card pu" style="padding:18px;">
+            <h3 style="font-size:15px;">Git Worktree統合</h3>
+            <p>各エージェントが独立したWorktreeで作業。コード衝突なし。テスト通過時のみマージ。</p>
+          </div>
+          <div class="card pu" style="padding:18px;">
+            <h3 style="font-size:15px;">P2Pメッセージング</h3>
+            <p>リーダー経由不要。チームメイト同士が直接通信し、協調して問題解決。</p>
+          </div>
+          <div class="card pu" style="padding:18px;">
+            <h3 style="font-size:15px;">実績: Cコンパイラ構築</h3>
+            <p>16エージェント × 2,000セッションで10万行のRust製Cコンパイラを構築。Linux 6.9をx86/ARM/RISC-Vでビルド。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 11: OPUS 4.6 ========== -->
+<section class="slide" id="s11">
+  <div class="sc">
+    <div class="label pu fi">Claude Code</div>
+    <h2 class="title fi fd1">Claude Opus 4.6 — 2月5日リリース</h2>
+    <div class="g g3 fi fd2">
+      <div class="card pu">
+        <div class="icon pu">🧠</div>
+        <h3>Adaptive Thinking</h3>
+        <p>4段階の思考レベル（low/medium/high/max）を動的に切替。固定トークン予算より高い精度を実現。</p>
+      </div>
+      <div class="card pu">
+        <div class="icon cy">📖</div>
+        <h3>1M コンテキスト</h3>
+        <p>100万トークンのコンテキストウィンドウ（β）。128K出力トークン。Context Compactionで実質無限会話。</p>
+      </div>
+      <div class="card pu">
+        <div class="icon gr">⚡</div>
+        <h3>コーディング強化</h3>
+        <p>計画・コードレビュー・デバッグが向上。GPT-5.2をEloで144ポイント上回る。大規模コードベースで安定動作。</p>
+      </div>
+    </div>
+    <div class="g g2 fi fd3" style="margin-top:20px;">
+      <div class="card pu">
+        <h3>v2.1.0 のその他ハイライト（1月7日）</h3>
+        <ul class="ls">
+          <li><strong>Shift+Enter</strong>で改行（設定不要）</li>
+          <li><strong>/teleport</strong> — 別デバイスでセッション継続</li>
+          <li><strong>言語設定</strong> — 日本語・スペイン語等で応答</li>
+          <li><strong>メモリ3x改善</strong> — 長い会話での使用量削減</li>
+          <li><strong>MCP Tool Search</strong> — コンテキスト肥大46.9%削減</li>
+          <li><strong>MCP Apps</strong> — チャット内にUI要素表示</li>
+        </ul>
+      </div>
+      <div class="card pu">
+        <h3>Auto Memory（2月〜）</h3>
+        <ul class="ls">
+          <li>作業中に学びを<strong>自動記録・自動想起</strong></li>
+          <li>プロジェクト別ディレクトリに永続保存</li>
+          <li>MEMORY.mdの先頭200行がシステムプロンプトに注入</li>
+          <li>トピック別ファイルで整理（debugging.md等）</li>
+          <li>セッション間で知識が蓄積・成長</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 12: LANDSCAPE ========== -->
+<section class="slide" id="s12">
+  <div class="sc">
+    <div class="label cy fi">Landscape</div>
+    <h2 class="title fi fd1">2026年初頭 AIランドスケープ</h2>
+    <p class="desc fi fd2">4つのプロダクトが示す、生成AIの4つの方向性。</p>
+    <div class="cmp fi fd3">
+      <div class="cmp-card" style="border-top:2px solid var(--orange);">
+        <div class="cmp-icon">🦞</div>
+        <div class="cmp-name">OpenClaw</div>
+        <div class="cmp-type" style="color:var(--orange);">パーソナルAIエージェント</div>
+        <ul class="cmp-list">
+          <li><span class="ck">✓</span> OSS / セルフホスト</li>
+          <li><span class="ck">✓</span> 12+メッセージアプリ</li>
+          <li><span class="ck">✓</span> 生活全般を自動化</li>
+          <li><span class="ck">✓</span> 自己進化型</li>
+          <li><span class="pt">△</span> セキュリティリスク</li>
+        </ul>
+      </div>
+      <div class="cmp-card" style="border-top:2px solid var(--pink);">
+        <div class="cmp-icon">🎬</div>
+        <div class="cmp-name">Seedance 2.0</div>
+        <div class="cmp-type" style="color:var(--pink);">映像生成AI</div>
+        <ul class="cmp-list">
+          <li><span class="ck">✓</span> 2K / ネイティブ音声</li>
+          <li><span class="ck">✓</span> 4モーダル入力</li>
+          <li><span class="ck">✓</span> マルチシーン物語</li>
+          <li><span class="ck">✓</span> 株価20%上昇</li>
+          <li><span class="pt">△</span> 中国市場中心</li>
+        </ul>
+      </div>
+      <div class="cmp-card" style="border-top:2px solid var(--blue);">
+        <div class="cmp-icon">🚀</div>
+        <div class="cmp-name">Antigravity</div>
+        <div class="cmp-type" style="color:var(--blue);">エージェント型IDE</div>
+        <ul class="cmp-list">
+          <li><span class="ck">✓</span> 3サーフェス統合</li>
+          <li><span class="ck">✓</span> マルチモデル対応</li>
+          <li><span class="ck">✓</span> 無料プレビュー</li>
+          <li><span class="ck">✓</span> Vibe Coding</li>
+          <li><span class="pt">△</span> エコシステム未成熟</li>
+        </ul>
+      </div>
+      <div class="cmp-card" style="border-top:2px solid var(--purple);">
+        <div class="cmp-icon">🤖</div>
+        <div class="cmp-name">Claude Code</div>
+        <div class="cmp-type" style="color:var(--purple);">マルチエージェント開発</div>
+        <ul class="cmp-list">
+          <li><span class="ck">✓</span> Agent Teams</li>
+          <li><span class="ck">✓</span> Skills / Auto Memory</li>
+          <li><span class="ck">✓</span> 1Mコンテキスト</li>
+          <li><span class="ck">✓</span> 高精度コード生成</li>
+          <li><span class="pt">△</span> ターミナル必須</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 13: KEY TRENDS ========== -->
+<section class="slide" id="s13">
+  <div class="sc">
+    <div class="label rd fi">Trends</div>
+    <h2 class="title fi fd1">2026年初頭を貫く5つのメガトレンド</h2>
+    <div class="g g2 fi fd2" style="margin-top:10px;">
+      <div class="card" style="display:flex;align-items:center;gap:18px;padding:22px 26px;border-left:3px solid var(--orange);">
+        <span style="font-size:32px;">1</span>
+        <div><h3 style="margin-bottom:4px;">エージェントAIの爆発</h3><p>OpenClaw 157K Star、Claude Agent Teams、Antigravity Mission Control。AIが「タスクを実行する」時代へ。</p></div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:18px;padding:22px 26px;border-left:3px solid var(--pink);">
+        <span style="font-size:32px;">2</span>
+        <div><h3 style="margin-bottom:4px;">中国AIの急追</h3><p>Seedance 2.0がSora 2超え。DeepSeek R1は$6Mで西側と同等。差は月単位に縮小。</p></div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:18px;padding:22px 26px;border-left:3px solid var(--blue);">
+        <span style="font-size:32px;">3</span>
+        <div><h3 style="margin-bottom:4px;">開発ツールの世代交代</h3><p>Antigravity、Claude Code、Cursor三つ巴。AI支援→AI自律への移行が加速。30%のコードがAI生成。</p></div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:18px;padding:22px 26px;border-left:3px solid var(--green);">
+        <span style="font-size:32px;">4</span>
+        <div><h3 style="margin-bottom:4px;">マルチモーダルの標準化</h3><p>テキスト→画像→動画→音声の同時処理が当たり前に。Seedance 2.0の4モーダル入力が象徴。</p></div>
+      </div>
+      <div class="card" style="display:flex;align-items:center;gap:18px;padding:22px 26px;border-left:3px solid var(--purple);grid-column:span 2;">
+        <span style="font-size:32px;">5</span>
+        <div><h3 style="margin-bottom:4px;">ハイプから実用へ</h3><p>より大きなモデルの競争から、効率的で実用的なツールの競争へ。エンタープライズ統合、セキュリティ、ガバナンスが焦点に。EU AI Act完全施行は8月2日。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 14: WHAT'S NEXT ========== -->
+<section class="slide" id="s14">
+  <div class="sc">
+    <div class="label cy fi">What's Next</div>
+    <h2 class="title fi fd1">今後の注目ポイント</h2>
+    <div class="g g3 fi fd2">
+      <div class="card bl">
+        <div class="icon bl">📅</div>
+        <h3>2月中旬〜</h3>
+        <ul class="ls">
+          <li>Seedance 2.0 CapCut統合</li>
+          <li>OpenAI レガシーモデル廃止 (2/13)</li>
+          <li>DeepSeek V4 リリース予定</li>
+        </ul>
+      </div>
+      <div class="card bl">
+        <div class="icon pu">📅</div>
+        <h3>3月〜</h3>
+        <ul class="ls">
+          <li>Apple Siri全面AI刷新 (iOS 26.4)</li>
+          <li>Antigravity 有料プラン発表？</li>
+          <li>OpenClaw エコシステム成熟</li>
+        </ul>
+      </div>
+      <div class="card bl">
+        <div class="icon rd">📅</div>
+        <h3>2026年後半</h3>
+        <ul class="ls">
+          <li>EU AI Act 完全施行 (8/2)</li>
+          <li>NVIDIA Rubin スーパーファクトリー</li>
+          <li>Claude 5 / GPT-6？</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote fi fd3" style="margin-top:24px;">
+      <p>"2026年はAIが「ハイプ」から「プラグマティズム」に移行する年。より大きなモデルではなく、より使いやすいツールが勝つ。"</p>
+      <cite>— TechCrunch, January 2026</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 15: SUMMARY ========== -->
+<section class="slide" id="s15" style="text-align:center;">
+  <div class="sc" style="text-align:center;">
+    <div class="label bl fi" style="justify-content:center;">Summary</div>
+    <h2 class="title fi fd1" style="font-size:48px;">まとめ</h2>
+    <div class="divider bl fi fd2" style="margin:16px auto;"></div>
+    <div style="max-width:800px;margin:0 auto;">
+      <div class="g fi fd3" style="grid-template-columns:1fr;gap:12px;text-align:left;">
+        <div class="card" style="display:flex;align-items:center;gap:16px;padding:18px 24px;">
+          <span style="font-size:24px;">🦞</span>
+          <div><h3 style="font-size:16px;margin-bottom:2px;">OpenClaw</h3><p>OSSパーソナルAIエージェント。GitHub史上最速成長。生活全般を自動化するがセキュリティに注意。</p></div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:16px;padding:18px 24px;">
+          <span style="font-size:24px;">🎬</span>
+          <div><h3 style="font-size:16px;margin-bottom:2px;">Seedance 2.0</h3><p>ByteDance映像生成AI。ネイティブ音声同時生成と4モーダル入力でSora 2超え。中国AI勢の実力を証明。</p></div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:16px;padding:18px 24px;">
+          <span style="font-size:24px;">🚀</span>
+          <div><h3 style="font-size:16px;margin-bottom:2px;">Google Antigravity</h3><p>エージェント・ファーストIDE。3サーフェス統合と無料プレビューでAI開発の民主化を推進。</p></div>
+        </div>
+        <div class="card" style="display:flex;align-items:center;gap:16px;padding:18px 24px;">
+          <span style="font-size:24px;">🤖</span>
+          <div><h3 style="font-size:16px;margin-bottom:2px;">Claude Code Skills & Agent Teams</h3><p>再利用可能なSkillsとマルチエージェント協調。16エージェントで10万行Cコンパイラ構築の実績。</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="fi fd4" style="margin-top:28px;">
+      <div style="display:inline-block;padding:14px 32px;background:linear-gradient(135deg,rgba(59,130,246,0.12),rgba(168,85,247,0.12));border:1px solid rgba(59,130,246,0.25);border-radius:12px;font-size:16px;font-weight:600;">
+        共通するキーワード: <span style="color:var(--blue);">エージェント</span> × <span style="color:var(--pink);">マルチモーダル</span> × <span style="color:var(--green);">自律性</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 16: SOURCES ========== -->
+<section class="slide" id="s16">
+  <div class="sc">
+    <div class="label bl fi">Sources</div>
+    <h2 class="title fi fd1" style="font-size:36px;">参考ソース</h2>
+    <div class="g g2 fi fd2" style="font-size:12px;color:var(--text3);line-height:2;">
+      <div>
+        <div style="font-weight:700;color:var(--orange);margin-bottom:6px;">OpenClaw</div>
+        <div>openclaw.ai | GitHub openclaw/openclaw | CNBC | Nature | Cisco Research | DigitalOcean | TechCrunch | Pragmatic Engineer</div>
+        <div style="font-weight:700;color:var(--pink);margin-bottom:6px;margin-top:12px;">Seedance 2.0</div>
+        <div>ByteDance Seed Team | PetaPixel | The Decoder | WebProNews | The Information | WaveSpeed AI | SCMP</div>
+      </div>
+      <div>
+        <div style="font-weight:700;color:var(--blue);margin-bottom:6px;">Antigravity</div>
+        <div>Google Developers Blog | BayTech Consulting | The New Stack | Index.dev | KDnuggets | Codecademy</div>
+        <div style="font-weight:700;color:var(--purple);margin-bottom:6px;margin-top:12px;">Claude Code</div>
+        <div>Anthropic Blog | Claude Code Docs | TechCrunch | GitHub anthropics/claude-code | Addy Osmani Blog</div>
+        <div style="font-weight:700;color:var(--text2);margin-bottom:6px;margin-top:12px;">General</div>
+        <div>MIT Technology Review | IBM Think | TechCrunch | Microsoft News | Google Cloud | EU AI Act Portal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v');});},{threshold:.1});
+  document.querySelectorAll('.fi').forEach(e=>obs.observe(e));
+  const slides=document.querySelectorAll('.slide'),nav=document.getElementById('nav'),prog=document.getElementById('prog'),cnt=document.getElementById('cnt');
+  slides.forEach((s,i)=>{const d=document.createElement('div');d.className='nav-dot';d.onclick=()=>s.scrollIntoView({behavior:'smooth'});nav.appendChild(d);});
+  const dots=document.querySelectorAll('.nav-dot');
+  const sobs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){const i=Array.from(slides).indexOf(x.target);dots.forEach(d=>d.classList.remove('active'));dots[i]?.classList.add('active');cnt.textContent=`${String(i+1).padStart(2,'0')} / ${String(slides.length).padStart(2,'0')}`;}});},{threshold:.5});
+  slides.forEach(s=>sobs.observe(s));
+  window.addEventListener('scroll',()=>{const p=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight))*100;prog.style.width=p+'%';});
+  document.addEventListener('keydown',e=>{const c=Array.from(slides).findIndex(s=>{const r=s.getBoundingClientRect();return r.top>=-100&&r.top<innerHeight/2;});if(['ArrowDown','ArrowRight',' '].includes(e.key)){e.preventDefault();slides[Math.min(c+1,slides.length-1)].scrollIntoView({behavior:'smooth'});}if(['ArrowUp','ArrowLeft'].includes(e.key)){e.preventDefault();slides[Math.max(c-1,0)].scrollIntoView({behavior:'smooth'});}});
+</script>
+</body>
+</html>

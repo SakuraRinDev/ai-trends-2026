@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026年 生成AI動向 - 1月〜2月総まとめ</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="progress" id="prog"></div>
+<nav class="nav" id="nav"></nav>
+<div class="counter" id="cnt">01 / 17</div>
+
+<!-- ========== SLIDE 1: HERO ========== -->
+<section class="slide text-center" id="s1">
+  <div class="sc text-center">
+    <div class="fi hero-badge">
+      2026.01 — 2026.02.10
+    </div>
+    <h1 class="fi fd1 hero-title">
+      生成AI動向 総まとめ
+    </h1>
+    <p class="fi fd2 hero-subtitle">
+      エージェントAIの台頭、映像生成の革命、<br>そして開発ツールの劇的進化。激動の6週間を振り返る。
+    </p>
+    <div class="fi fd3 hero-tags">
+      <div class="hero-tag or">🦞 OpenClaw</div>
+      <div class="hero-tag pk">🎬 Seedance 2.0</div>
+      <div class="hero-tag bl">🚀 Antigravity</div>
+      <div class="hero-tag pu">🤖 Claude Code</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 2: TIMELINE OVERVIEW ========== -->
+<section class="slide" id="s2">
+  <div class="sc">
+    <div class="label bl fi">Timeline</div>
+    <h2 class="title fi fd1">6週間のハイライト</h2>
+    <div class="g g2 fi fd2">
+      <div class="tl bl">
+        <div class="tl-item"><span class="date">1月 7-9日</span><h4>CES 2026</h4><p>NVIDIA Vera Rubin（10x高速化）、AMD Ryzen AI、Intel 18A。AIハードウェアの世代交代。</p></div>
+        <div class="tl-item"><span class="date">1月 7日</span><h4>Claude Code v2.1.0</h4><p>Skills統合、ホットリロード、セッションテレポーテーション。最大級のアップデート。</p></div>
+        <div class="tl-item"><span class="date">1月 20日</span><h4>GPT-5.2リリース</h4><p>OpenAI新モデル。情報探索・技術文書・翻訳の精度向上。</p></div>
+        <div class="tl-item"><span class="date">1月 28日</span><h4>OpenClaw バイラル化</h4><p>Moltbook登場で爆発的成長。72時間で6万GitHub Star。</p></div>
+      </div>
+      <div class="tl gr">
+        <div class="tl-item"><span class="date">2月 2日</span><h4>OpenClaw 15.7万Star</h4><p>GitHub史上最速成長。セキュリティ懸念も浮上。</p></div>
+        <div class="tl-item"><span class="date">2月 5日</span><h4>Claude Opus 4.6</h4><p>Agent Teams、1Mコンテキスト、Adaptive Thinking発表。</p></div>
+        <div class="tl-item"><span class="date">2月 7日</span><h4>Seedance 2.0</h4><p>ByteDanceの映像生成AI。マルチモーダル入力、ネイティブ音声同時生成。</p></div>
+        <div class="tl-item"><span class="date">進行中</span><h4>Antigravity普及</h4><p>Googleのエージェント型IDE。無料プレビューで開発者コミュニティに浸透中。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 3: OPENCLAW INTRO ========== -->
+<section class="slide" id="s3">
+  <div class="sc">
+    <div class="label or fi">OpenClaw</div>
+    <h2 class="title fi fd1">🦞 OpenClaw — オープンソースAIエージェント革命</h2>
+    <p class="desc fi fd2">
+      オーストリアの開発者Peter Steinbergerが週末プロジェクトで作った個人AIアシスタントが、<br>
+      <strong>GitHub史上最速で成長</strong>し、AIエージェントの新時代を切り開いた。
+    </p>
+    <div class="g g4 stats fi fd3">
+      <div class="stat"><div class="stat-val grad3">157K+</div><div class="stat-lbl">GitHub Stars</div></div>
+      <div class="stat"><div class="stat-val grad3">60日</div><div class="stat-lbl">9K → 157K Stars</div></div>
+      <div class="stat"><div class="stat-val grad3">100+</div><div class="stat-lbl">プリセットSkills</div></div>
+      <div class="stat"><div class="stat-val grad3">MIT</div><div class="stat-lbl">ライセンス</div></div>
+    </div>
+    <div class="quote fi fd4">
+      <p>"最も信じられないSF的テイクオフに近いもの"</p>
+      <cite>— Andrej Karpathy（元Tesla AIディレクター）</cite>
+    </div>
+    <div class="tweet-section fi fd4">
+      <div class="tweet-section-title">Community Showcase</div>
+      <div class="tweet-grid">
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2018029594524496165&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2017277566269239779&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="tweet-section fi fd5">
+      <div class="tweet-section-title">日本語での作品紹介</div>
+      <div class="tweet-grid">
+        <!-- OpenClaw Agent3でDiscord Bot 3体同時起動 (Raspberry Pi対応) -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2017960688657052129&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- からあげ: OpenClawコンセプトでローカルLLMボット構築 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2017598021861839151&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 4: OPENCLAW DEEP DIVE ========== -->
+<section class="slide" id="s4">
+  <div class="sc">
+    <div class="label or fi">OpenClaw</div>
+    <h2 class="title fi fd1">OpenClawの全貌</h2>
+    <div class="split fi fd2">
+      <div>
+        <div class="g g1 gap-12">
+          <div class="card or">
+            <div class="icon or">🏠</div>
+            <h3>セルフホスト & プライバシー</h3>
+            <p>ローカル実行。データは自分のサーバーに。WhatsApp、Slack、Discord、iMessage等12+メッセージアプリから操作。</p>
+          </div>
+          <div class="card or">
+            <div class="icon ye">🧠</div>
+            <h3>永続メモリ & 自己進化</h3>
+            <p>会話コンテキストを数週間記憶。自分でコードを書いて新Skillを作成する自己改善能力。AGI的特性。</p>
+          </div>
+          <div class="card or">
+            <div class="icon rd">⚠️</div>
+            <h3>セキュリティリスク</h3>
+            <p>Skill の26%に脆弱性（Cisco調査）。Moltbookのデータベース脆弱性事件。「致命的三重奏」と呼ばれるリスク。</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="section-sub or">改名の歴史</div>
+        <div class="rename-flow">
+          <span class="tag or">Clawdbot</span><span class="text-muted">→</span>
+          <span class="tag rd">Moltbot</span><span class="text-muted-sm">(Anthropic商標)</span><span class="text-muted">→</span>
+          <span class="tag gr">OpenClaw</span>
+        </div>
+        <div class="section-sub or">できること</div>
+        <ul class="ls">
+          <li>メール受信箱の整理・返信・削除</li>
+          <li>カレンダー管理・フライトチェックイン</li>
+          <li>Web閲覧・PDF要約・買い物代行</li>
+          <li>スマートホーム制御（SwitchBot対応）</li>
+          <li>Cronジョブによる定期タスク自動化</li>
+          <li>ClawHub マーケットプレイスでSkill共有</li>
+        </ul>
+        <div class="info-box or">
+          <strong class="c-or">Moltbook:</strong> AIエージェント専用SNS。160万+ボット登録、750万+投稿。Elon Muskもシェア。
+        </div>
+      </div>
+    </div>
+    <div class="tweet-section fi fd4">
+      <div class="tweet-section-title">Posts from X</div>
+      <div class="tweet-grid">
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019496082477076496&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019529992951198073&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2020586418326684144&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 5: SEEDANCE 2.0 INTRO ========== -->
+<section class="slide" id="s5">
+  <div class="sc">
+    <div class="label pk fi">Seedance 2.0</div>
+    <h2 class="title fi fd1">🎬 Seedance 2.0 — AI映像生成の新王者</h2>
+    <p class="desc fi fd2">
+      ByteDanceが2月7日に発表した次世代映像生成モデル。<br>
+      <strong>マルチモーダル入力</strong>と<strong>ネイティブ音声同時生成</strong>で、Sora 2を超えたと話題沸騰。
+    </p>
+    <div class="g g4 stats fi fd3">
+      <div class="stat"><div class="stat-val grad4">2K</div><div class="stat-lbl">ネイティブ解像度</div></div>
+      <div class="stat"><div class="stat-val grad4">4-15秒</div><div class="stat-lbl">生成動画尺</div></div>
+      <div class="stat"><div class="stat-val grad4">12</div><div class="stat-lbl">最大参照ファイル数</div></div>
+      <div class="stat"><div class="stat-val grad4">8+</div><div class="stat-lbl">リップシンク言語</div></div>
+    </div>
+    <div class="quote pk fi fd4">
+      <p>"スクリーンコンテンツ制作における特異点（シンギュラリティ）到来の可能性"</p>
+      <cite>— 開源証券（Kaiyuan Securities）アナリスト</cite>
+    </div>
+    <div class="video-section fi fd4">
+      <div class="video-section-title">Demo Showcase</div>
+      <div class="video-grid">
+        <div>
+          <video src="https://static.higgsfield.ai/seedance-2/showcase-1.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <div>
+          <video src="https://static.higgsfield.ai/seedance-2/showcase-2.mp4" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 6: SEEDANCE 2.0 DETAIL ========== -->
+<section class="slide" id="s6">
+  <div class="sc">
+    <div class="label pk fi">Seedance 2.0</div>
+    <h2 class="title fi fd1">Seedance 2.0のコア機能</h2>
+    <div class="g g3 fi fd2">
+      <div class="card pu">
+        <div class="icon pk">🎤</div>
+        <h3>ネイティブ音声同時生成</h3>
+        <p>映像と高品質音声をパイプライン内で同時生成。8言語以上の音素レベルリップシンク。後処理ではなくコア機能。</p>
+      </div>
+      <div class="card pu">
+        <div class="icon pu">📷</div>
+        <h3>4モーダル入力</h3>
+        <p>画像9枚 + 動画3本 + 音声3ファイル + テキストプロンプトを同時入力。最大12の参照ファイルから映像を生成。</p>
+      </div>
+      <div class="card pu">
+        <div class="icon cy">🎬</div>
+        <h3>マルチシーン物語</h3>
+        <p>1つのプロンプトから複数の整合性あるショットを生成。キャラクターの外見・服装・設定を一貫して維持。</p>
+      </div>
+    </div>
+
+    <div class="mt-28 fi fd3">
+      <div class="section-sub mb-16">競合比較</div>
+      <div class="cmp">
+        <div class="cmp-card feat">
+          <div class="cmp-icon">🎬</div>
+          <div class="cmp-name">Seedance 2.0</div>
+          <div class="cmp-type">ByteDance</div>
+          <ul class="cmp-list">
+            <li><span class="ck">✓</span> 2K解像度</li>
+            <li><span class="ck">✓</span> 音声同時生成</li>
+            <li><span class="ck">✓</span> 4モーダル入力</li>
+            <li><span class="ck">✓</span> マルチシーン</li>
+            <li><span class="pt">△</span> 最大15秒</li>
+          </ul>
+        </div>
+        <div class="cmp-card">
+          <div class="cmp-icon">🌀</div>
+          <div class="cmp-name">Sora 2</div>
+          <div class="cmp-type">OpenAI</div>
+          <ul class="cmp-list">
+            <li><span class="ck">✓</span> 最大25秒</li>
+            <li><span class="ck">✓</span> 物理シミュ最強</li>
+            <li><span class="ck">✓</span> 超リアル</li>
+            <li><span class="pt">△</span> テキストのみ</li>
+            <li><span class="pt">△</span> 音声なし</li>
+          </ul>
+        </div>
+        <div class="cmp-card">
+          <div class="cmp-icon">🎥</div>
+          <div class="cmp-name">Kling 3.0</div>
+          <div class="cmp-type">Kuaishou</div>
+          <ul class="cmp-list">
+            <li><span class="ck">✓</span> 最大2分</li>
+            <li><span class="ck">✓</span> 滑らかな動き</li>
+            <li><span class="ck">✓</span> 複雑なライティング</li>
+            <li><span class="pt">△</span> 1080p</li>
+            <li><span class="pt">△</span> 音声なし</li>
+          </ul>
+        </div>
+        <div class="cmp-card">
+          <div class="cmp-icon">🔮</div>
+          <div class="cmp-name">Veo 3.1</div>
+          <div class="cmp-type">Google</div>
+          <ul class="cmp-list">
+            <li><span class="ck">✓</span> 高品質出力</li>
+            <li><span class="ck">✓</span> Gemini統合</li>
+            <li><span class="ck">✓</span> 高速生成</li>
+            <li><span class="pt">△</span> アクセス制限</li>
+            <li><span class="pt">△</span> 音声なし</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="video-section fi fd3">
+      <div class="video-section-title">Demo Showcase</div>
+      <div class="video-grid">
+        <div>
+          <video src="https://static.higgsfield.ai/seedance-2/showcase-3.mp4" autoplay muted loop playsinline></video>
+        </div>
+        <div>
+          <video src="https://static.higgsfield.ai/seedance-2/showcase-4.mp4" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+    </div>
+    <div class="tweet-section fi fd4">
+      <div class="tweet-section-title">Posts from X (Demo Videos)</div>
+      <div class="tweet-grid">
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2020138768439644654&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2020032467890233652&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2020957086264557679&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- なぁさん: Seedance 2.0で世界武術大会キャラ対戦動画 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2021101389875904516&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 7: ANTIGRAVITY ========== -->
+<section class="slide" id="s7">
+  <div class="sc">
+    <div class="label bl fi">Antigravity</div>
+    <h2 class="title fi fd1">🚀 Google Antigravity — エージェント・ファーストIDE</h2>
+    <p class="desc fi fd2">
+      2025年11月にGemini 3と同時発表。VS Codeフォークベースの<strong>自律型AI開発プラットフォーム</strong>。<br>
+      AIが「補助者」ではなく「独立した開発者」として動く世界を実現。
+    </p>
+    <div class="g g3 fi fd3">
+      <div class="card bl">
+        <div class="icon bl">📝</div>
+        <h3>3サーフェス統合</h3>
+        <p>Editor / Terminal / Browser の3つのサーフェスをエージェントが自律的に横断。Chromiumで視覚検証まで自動実行。</p>
+      </div>
+      <div class="card bl">
+        <div class="icon pu">🎛️</div>
+        <h3>Mission Control</h3>
+        <p>複数エージェントの同時起動・監視。Manager Viewで非同期タスクを俯瞰。バックグラウンド処理にも対応。</p>
+      </div>
+      <div class="card bl">
+        <div class="icon gr">🧠</div>
+        <h3>永続ナレッジ & Skills</h3>
+        <p>.gemini/antigravity/brain/ にプロジェクト知識を蓄積。Skillsの段階的開示でコンテキスト効率を最大化。</p>
+      </div>
+    </div>
+    <div class="g g4 stats fi fd4 mt-20">
+      <div class="stat"><div class="stat-val c-bl">76.2%</div><div class="stat-lbl">SWE-bench Verified</div></div>
+      <div class="stat"><div class="stat-val c-gr">1M+</div><div class="stat-lbl">Context Window</div></div>
+      <div class="stat"><div class="stat-val c-pu">$0</div><div class="stat-lbl">無料プレビュー</div></div>
+      <div class="stat"><div class="stat-val c-or">3 OS</div><div class="stat-lbl">Mac/Win/Linux</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 8: ANTIGRAVITY DETAIL ========== -->
+<section class="slide" id="s8">
+  <div class="sc">
+    <div class="label bl fi">Antigravity</div>
+    <h2 class="title fi fd1">Antigravityの差別化ポイント</h2>
+    <div class="split fi fd2">
+      <div>
+        <h3 class="h3-lg">マルチモーダル "Vibe Coding"</h3>
+        <ul class="ls">
+          <li><strong>Figmaスクショ → React</strong> — デザインを貼るだけでコード生成</li>
+          <li><strong>動画 → アニメーション</strong> — CSS/GSAP/Framerに変換</li>
+          <li><strong>マルチモデル</strong> — Gemini 3 Pro/Deep Think/Flash + Claude + GPT</li>
+        </ul>
+        <div class="divider bl"></div>
+        <h3 class="h3-lg">注意点</h3>
+        <ul class="ls">
+          <li>VS Marketplace非対応（Open VSXのみ）</li>
+          <li>メモリ使用量 1GB+（エージェント動作時スパイク）</li>
+          <li>ソースコードはクラウド送信（プライバシー考慮）</li>
+          <li>.NET/C#エコシステムとの相性は要注意</li>
+        </ul>
+      </div>
+      <div>
+        <div class="section-sub bl">セキュリティ権限ティア</div>
+        <div class="tier-list">
+          <div class="tier-item">
+            <span class="tag gr tag-wide">OFF</span>
+            <div><div class="tier-name">Allow List</div><div class="tier-desc">ホワイトリストのみ実行</div></div>
+          </div>
+          <div class="tier-item active">
+            <span class="tag bl tag-wide">AUTO</span>
+            <div><div class="tier-name">Auto（推奨）</div><div class="tier-desc">安全性AIが自動判断</div></div>
+          </div>
+          <div class="tier-item">
+            <span class="tag rd tag-wide">TURBO</span>
+            <div><div class="tier-name">Turbo</div><div class="tier-desc">ブラックリスト以外全実行</div></div>
+          </div>
+        </div>
+        <div class="info-box bl">
+          <strong class="c-bl">最適ユースケース:</strong><br>
+          ラピッドプロトタイピング / フロントエンド開発 / Python / GCP統合
+        </div>
+      </div>
+    </div>
+    <div class="tweet-section fi fd4">
+      <div class="tweet-section-title">Posts from X</div>
+      <div class="tweet-grid">
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=1990813606217236828&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=1990827890435346787&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="tweet-section fi fd5">
+      <div class="tweet-section-title">日本語での制作事例</div>
+      <div class="tweet-grid">
+        <!-- 不可思議ちゃん: AntigravityでHP自動リニューアル -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=1991631453684396360&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- 鈴木慎吾: Antigravity+Gemini 3 ProでFigmaプラグイン開発 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=1992402619449634848&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 9: CLAUDE CODE SKILLS ========== -->
+<section class="slide" id="s9">
+  <div class="sc">
+    <div class="label pu fi">Claude Code</div>
+    <h2 class="title fi fd1">🤖 Claude Code Skills — 再利用可能なAIワークフロー</h2>
+    <p class="desc fi fd2">
+      SKILL.mdファイルに指示をパッケージ化。Claudeが<strong>自動検出・動的ロード</strong>。<br>
+      未使用時は100トークン、活性化時でも5Kトークン以下。98%のトークン削減を実現。
+    </p>
+    <div class="split fi fd3">
+      <div>
+        <div class="code-box">
+          <div class="code-bar"><div class="dot r"></div><div class="dot y"></div><div class="dot g"></div><span class="code-filename">.claude/skills/deploy/SKILL.md</span></div>
+          <div class="code-body">
+            <span class="cm">---</span><br>
+            <span class="kw">name</span>: <span class="st">deploy</span><br>
+            <span class="kw">description</span>: <span class="st">本番デプロイの実行</span><br>
+            <span class="cm">---</span><br><br>
+            <span class="cm"># デプロイ手順</span><br><br>
+            <span class="nm">1.</span> テストスイートを全て実行<br>
+            <span class="nm">2.</span> ビルドを作成<br>
+            <span class="nm">3.</span> ステージング環境に展開<br>
+            <span class="nm">4.</span> スモークテストを実行<br>
+            <span class="nm">5.</span> 本番にプロモート<br><br>
+            <span class="cm">## 引数: $ARGUMENTS</span><br>
+            <span class="fn">環境を指定</span>: staging | production
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="g g1 gap-12">
+          <div class="card pu">
+            <h3>Progressive Disclosure</h3>
+            <p>メタデータスキャン時 ~100トークン。活性化時 &lt;5Kトークン。10+スキルを搭載しても未使用分のコスト0。</p>
+          </div>
+          <div class="card pu">
+            <h3>/スラッシュコマンド統合</h3>
+            <p>v2.1.0でSkillsとコマンドが統合。/deploy のように手動呼び出し可能。ホットリロードで再起動不要。</p>
+          </div>
+          <div class="card pu">
+            <h3>37,500+ 公開Skills</h3>
+            <p>公式リポジトリで共有。ドキュメント変換、テスト、AWS/Notion/Slack統合、ダイアグラム生成等。</p>
+          </div>
+        </div>
+        <div class="tag-row">
+          <span class="tag pu">/commit</span>
+          <span class="tag pu">/review-pr</span>
+          <span class="tag pu">/deploy</span>
+          <span class="tag bl">/test</span>
+          <span class="tag bl">/doc</span>
+          <span class="tag cy">/diagram</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 10: AGENT TEAMS ========== -->
+<section class="slide" id="s10">
+  <div class="sc">
+    <div class="label pu fi">Claude Code</div>
+    <h2 class="title fi fd1">Agent Teams — マルチエージェント協調</h2>
+    <p class="desc fi fd2">
+      2月5日、Opus 4.6と同時発表。複数のClaude Codeインスタンスが<strong>チームとして並列作業</strong>。<br>
+      リーダーがタスクを分配し、メンバーが独立して実行・連携する。
+    </p>
+    <div class="flow fi fd3">
+      <div class="flow-step">🎯 Team Lead<small>タスク設計・分配</small></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">📋 TaskList<small>依存関係管理</small></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">👥 Teammates<small>並列実行</small></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">💬 Messaging<small>P2P連携</small></div>
+      <div class="flow-arr">→</div>
+      <div class="flow-step">✅ Merge<small>結果統合</small></div>
+    </div>
+    <div class="split fi fd4 mt-32">
+      <div>
+        <div class="mock">
+          <div class="mock-bar"><span>🤖 Agent Team: feature-auth</span><span class="c-gr">4 agents</span></div>
+          <div class="mock-row"><div class="mock-dot on"></div><div class="mock-content"><div class="mock-name">frontend-agent</div><div class="mock-task">ログインUI実装中...</div></div><div class="mock-badge on">実行中</div></div>
+          <div class="mock-row"><div class="mock-dot on"></div><div class="mock-content"><div class="mock-name">backend-agent</div><div class="mock-task">JWT認証API構築中...</div></div><div class="mock-badge on">実行中</div></div>
+          <div class="mock-row"><div class="mock-dot idle"></div><div class="mock-content"><div class="mock-name">test-agent</div><div class="mock-task">frontend完了待ち (blockedBy: #1)</div></div><div class="mock-badge idle">待機中</div></div>
+          <div class="mock-row"><div class="mock-dot done"></div><div class="mock-content"><div class="mock-name">docs-agent</div><div class="mock-task">API仕様書完了 ✓</div></div><div class="mock-badge done">完了</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="g g1 gap-sm">
+          <div class="card pu compact">
+            <h3>Git Worktree統合</h3>
+            <p>各エージェントが独立したWorktreeで作業。コード衝突なし。テスト通過時のみマージ。</p>
+          </div>
+          <div class="card pu compact">
+            <h3>P2Pメッセージング</h3>
+            <p>リーダー経由不要。チームメイト同士が直接通信し、協調して問題解決。</p>
+          </div>
+          <div class="card pu compact">
+            <h3>実績: Cコンパイラ構築</h3>
+            <p>16エージェント × 2,000セッションで10万行のRust製Cコンパイラを構築。Linux 6.9をx86/ARM/RISC-Vでビルド。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 11: OPUS 4.6 ========== -->
+<section class="slide" id="s11">
+  <div class="sc">
+    <div class="label pu fi">Claude Code</div>
+    <h2 class="title fi fd1">Claude Opus 4.6 — 2月5日リリース</h2>
+    <div class="g g3 fi fd2">
+      <div class="card pu">
+        <div class="icon pu">🧠</div>
+        <h3>Adaptive Thinking</h3>
+        <p>4段階の思考レベル（low/medium/high/max）を動的に切替。固定トークン予算より高い精度を実現。</p>
+      </div>
+      <div class="card pu">
+        <div class="icon cy">📖</div>
+        <h3>1M コンテキスト</h3>
+        <p>100万トークンのコンテキストウィンドウ（β）。128K出力トークン。Context Compactionで実質無限会話。</p>
+      </div>
+      <div class="card pu">
+        <div class="icon gr">⚡</div>
+        <h3>コーディング強化</h3>
+        <p>計画・コードレビュー・デバッグが向上。GPT-5.2をEloで144ポイント上回る。大規模コードベースで安定動作。</p>
+      </div>
+    </div>
+    <div class="g g2 fi fd3 mt-20">
+      <div class="card pu">
+        <h3>v2.1.0 のその他ハイライト（1月7日）</h3>
+        <ul class="ls">
+          <li><strong>Shift+Enter</strong>で改行（設定不要）</li>
+          <li><strong>/teleport</strong> — 別デバイスでセッション継続</li>
+          <li><strong>言語設定</strong> — 日本語・スペイン語等で応答</li>
+          <li><strong>メモリ3x改善</strong> — 長い会話での使用量削減</li>
+          <li><strong>MCP Tool Search</strong> — コンテキスト肥大46.9%削減</li>
+          <li><strong>MCP Apps</strong> — チャット内にUI要素表示</li>
+        </ul>
+      </div>
+      <div class="card pu">
+        <h3>Auto Memory（2月〜）</h3>
+        <ul class="ls">
+          <li>作業中に学びを<strong>自動記録・自動想起</strong></li>
+          <li>プロジェクト別ディレクトリに永続保存</li>
+          <li>MEMORY.mdの先頭200行がシステムプロンプトに注入</li>
+          <li>トピック別ファイルで整理（debugging.md等）</li>
+          <li>セッション間で知識が蓄積・成長</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tweet-section fi fd4">
+      <div class="tweet-section-title">Posts from X</div>
+      <div class="tweet-grid">
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019467374420722022&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019842691442569566&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="tweet-section fi fd5">
+      <div class="tweet-section-title">日本語でのSkills・機能まとめ</div>
+      <div class="tweet-grid">
+        <!-- komute: CLAUDE.md, Rules, Skills, Subagents, MCPの使い分け解説 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2011273157974585547&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- kojika: Skillsでマークダウン→スライド変換を作ってみた -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=1980033676449820715&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- Oikon: Claude Code 2.1.32 Opus 4.6 + Agent Teams + Auto Memory -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019488548664275384&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 12: LANDSCAPE ========== -->
+<section class="slide" id="s12">
+  <div class="sc">
+    <div class="label cy fi">Landscape</div>
+    <h2 class="title fi fd1">2026年初頭 AIランドスケープ</h2>
+    <p class="desc fi fd2">4つのプロダクトが示す、生成AIの4つの方向性。</p>
+    <div class="cmp fi fd3">
+      <div class="cmp-card top-or">
+        <div class="cmp-icon">🦞</div>
+        <div class="cmp-name">OpenClaw</div>
+        <div class="cmp-type c-or">パーソナルAIエージェント</div>
+        <ul class="cmp-list">
+          <li><span class="ck">✓</span> OSS / セルフホスト</li>
+          <li><span class="ck">✓</span> 12+メッセージアプリ</li>
+          <li><span class="ck">✓</span> 生活全般を自動化</li>
+          <li><span class="ck">✓</span> 自己進化型</li>
+          <li><span class="pt">△</span> セキュリティリスク</li>
+        </ul>
+      </div>
+      <div class="cmp-card top-pk">
+        <div class="cmp-icon">🎬</div>
+        <div class="cmp-name">Seedance 2.0</div>
+        <div class="cmp-type c-pk">映像生成AI</div>
+        <ul class="cmp-list">
+          <li><span class="ck">✓</span> 2K / ネイティブ音声</li>
+          <li><span class="ck">✓</span> 4モーダル入力</li>
+          <li><span class="ck">✓</span> マルチシーン物語</li>
+          <li><span class="ck">✓</span> 株価20%上昇</li>
+          <li><span class="pt">△</span> 中国市場中心</li>
+        </ul>
+      </div>
+      <div class="cmp-card top-bl">
+        <div class="cmp-icon">🚀</div>
+        <div class="cmp-name">Antigravity</div>
+        <div class="cmp-type c-bl">エージェント型IDE</div>
+        <ul class="cmp-list">
+          <li><span class="ck">✓</span> 3サーフェス統合</li>
+          <li><span class="ck">✓</span> マルチモデル対応</li>
+          <li><span class="ck">✓</span> 無料プレビュー</li>
+          <li><span class="ck">✓</span> Vibe Coding</li>
+          <li><span class="pt">△</span> エコシステム未成熟</li>
+        </ul>
+      </div>
+      <div class="cmp-card top-pu">
+        <div class="cmp-icon">🤖</div>
+        <div class="cmp-name">Claude Code</div>
+        <div class="cmp-type c-pu">マルチエージェント開発</div>
+        <ul class="cmp-list">
+          <li><span class="ck">✓</span> Agent Teams</li>
+          <li><span class="ck">✓</span> Skills / Auto Memory</li>
+          <li><span class="ck">✓</span> 1Mコンテキスト</li>
+          <li><span class="ck">✓</span> 高精度コード生成</li>
+          <li><span class="pt">△</span> ターミナル必須</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 13: KEY TRENDS ========== -->
+<section class="slide" id="s13">
+  <div class="sc">
+    <div class="label rd fi">Trends</div>
+    <h2 class="title fi fd1">2026年初頭を貫く5つのメガトレンド</h2>
+    <div class="g g2 fi fd2 mt-10">
+      <div class="card trend-card or">
+        <span class="trend-num">1</span>
+        <div><h3>エージェントAIの爆発</h3><p>OpenClaw 157K Star、Claude Agent Teams、Antigravity Mission Control。AIが「タスクを実行する」時代へ。</p></div>
+      </div>
+      <div class="card trend-card pk">
+        <span class="trend-num">2</span>
+        <div><h3>中国AIの急追</h3><p>Seedance 2.0がSora 2超え。DeepSeek R1は$6Mで西側と同等。差は月単位に縮小。</p></div>
+      </div>
+      <div class="card trend-card bl">
+        <span class="trend-num">3</span>
+        <div><h3>開発ツールの世代交代</h3><p>Antigravity、Claude Code、Cursor三つ巴。AI支援→AI自律への移行が加速。30%のコードがAI生成。</p></div>
+      </div>
+      <div class="card trend-card gr">
+        <span class="trend-num">4</span>
+        <div><h3>マルチモーダルの標準化</h3><p>テキスト→画像→動画→音声の同時処理が当たり前に。Seedance 2.0の4モーダル入力が象徴。</p></div>
+      </div>
+      <div class="card trend-card pu span-2">
+        <span class="trend-num">5</span>
+        <div><h3>ハイプから実用へ</h3><p>より大きなモデルの競争から、効率的で実用的なツールの競争へ。エンタープライズ統合、セキュリティ、ガバナンスが焦点に。EU AI Act完全施行は8月2日。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 14: WHAT'S NEXT ========== -->
+<section class="slide" id="s14">
+  <div class="sc">
+    <div class="label cy fi">What's Next</div>
+    <h2 class="title fi fd1">今後の注目ポイント</h2>
+    <div class="g g3 fi fd2">
+      <div class="card bl">
+        <div class="icon bl">📅</div>
+        <h3>2月中旬〜</h3>
+        <ul class="ls">
+          <li>Seedance 2.0 CapCut統合</li>
+          <li>OpenAI レガシーモデル廃止 (2/13)</li>
+          <li>DeepSeek V4 リリース予定</li>
+        </ul>
+      </div>
+      <div class="card bl">
+        <div class="icon pu">📅</div>
+        <h3>3月〜</h3>
+        <ul class="ls">
+          <li>Apple Siri全面AI刷新 (iOS 26.4)</li>
+          <li>Antigravity 有料プラン発表？</li>
+          <li>OpenClaw エコシステム成熟</li>
+        </ul>
+      </div>
+      <div class="card bl">
+        <div class="icon rd">📅</div>
+        <h3>2026年後半</h3>
+        <ul class="ls">
+          <li>EU AI Act 完全施行 (8/2)</li>
+          <li>NVIDIA Rubin スーパーファクトリー</li>
+          <li>Claude 5 / GPT-6？</li>
+        </ul>
+      </div>
+    </div>
+    <div class="quote fi fd3 mt-24">
+      <p>"2026年はAIが「ハイプ」から「プラグマティズム」に移行する年。より大きなモデルではなく、より使いやすいツールが勝つ。"</p>
+      <cite>— TechCrunch, January 2026</cite>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 15: BREAKING — CHATGPT ADS ========== -->
+<section class="slide" id="s15">
+  <div class="sc">
+    <div class="label rd fi">Breaking</div>
+    <h2 class="title fi fd1">速報: ChatGPTに広告が登場 — 2月10日</h2>
+    <p class="desc fi fd2">
+      OpenAIがChatGPT無料版・Goプラン（$8/月）で<strong>広告テストを米国で開始</strong>。<br>
+      AI業界のマネタイズに大きな転換点。ユーザーと業界の反応は賛否両論。
+    </p>
+    <div class="split fi fd3">
+      <div>
+        <div class="g g1 gap-12">
+          <div class="card rd">
+            <h3>広告の仕組み</h3>
+            <ul class="ls">
+              <li>回答の<strong>下部</strong>に「Sponsored」ラベル付きで表示</li>
+              <li>会話トピックに基づくターゲティング</li>
+              <li>CPM $60（1,000表示あたり）</li>
+              <li>広告主は<strong>最低$200K</strong>のコミット必須</li>
+              <li>健康・メンタルヘルス・政治の会話では非表示</li>
+            </ul>
+          </div>
+          <div class="card rd">
+            <h3>OpenAIの原則</h3>
+            <ul class="ls">
+              <li>広告がChatGPTの回答に<strong>影響しない</strong></li>
+              <li>会話内容は広告主と<strong>共有しない</strong></li>
+              <li>Plus / Pro / Business / Enterprise は<strong>広告なし</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="g g1 gap-12">
+          <div class="card or">
+            <h3>論争と反発</h3>
+            <ul class="ls">
+              <li>アプリ提案が広告に見えると<strong>ユーザーが反発</strong></li>
+              <li>Mark Chen（CRO）が「広告的要素を無効化」と発表</li>
+              <li>「裏切り」「プライバシー侵害」の声がXで多数</li>
+              <li>Anthropicが<strong>スーパーボウルCM</strong>でOpenAIの広告戦略を皮肉る</li>
+              <li>Sam Altmanが「不誠実」とAnthropicを批判し応酬</li>
+            </ul>
+          </div>
+          <div class="info-box rd">
+            <strong>背景:</strong> OpenAIの推論コスト年間$70億+。800M週間ユーザーの大半が無料。広告収入は不可避だが、ユーザー信頼との両立が最大の課題。
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tweet-section fi fd4">
+      <div class="tweet-section-title">Reactions from X (10 posts)</div>
+      <div class="tweet-grid">
+        <!-- OpenAI公式: 広告ロールアウト発表 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2020936703763153010&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- Sam Altman: 広告の原則を説明 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2012253252771824074&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- Sam Altman: AnthropicのスーパーボウルCMに反論 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019139174339928189&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- Tom Warren (The Verge): AnthropicのスーパーボウルCM報道 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019039874771550516&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- Tom Warren: Altmanの「広告は最後の手段」発言を引用 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2012295849678602610&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- Zvi Mowshowitz: Altmanの対応を批判 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019163645674958988&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- DTC Prophet: ユーザー信頼への懸念 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019125078349476241&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- Shraddha: CPM $60の価格分析 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2016898127643758644&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- FleetingBits: AnthropicのスーパーボウルCM戦略分析 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2019237735954059307&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+        <!-- OpenAI公式: 広告原則の発表 -->
+        <iframe src="https://platform.twitter.com/embed/Tweet.html?id=2012223373489614951&theme=light" style="width:100%;min-height:500px;border:1px solid #e5e5e5;border-radius:4px;" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 16: SUMMARY ========== -->
+<section class="slide text-center" id="s16">
+  <div class="sc text-center">
+    <div class="label bl fi label-center">Summary</div>
+    <h2 class="title title-lg fi fd1">まとめ</h2>
+    <div class="divider bl fi fd2 divider-center"></div>
+    <div class="container-sm">
+      <div class="g g1 gap-12 fi fd3 text-left">
+        <div class="card summary-card">
+          <span class="summary-icon">🦞</span>
+          <div><h3>OpenClaw</h3><p>OSSパーソナルAIエージェント。GitHub史上最速成長。生活全般を自動化するがセキュリティに注意。</p></div>
+        </div>
+        <div class="card summary-card">
+          <span class="summary-icon">🎬</span>
+          <div><h3>Seedance 2.0</h3><p>ByteDance映像生成AI。ネイティブ音声同時生成と4モーダル入力でSora 2超え。中国AI勢の実力を証明。</p></div>
+        </div>
+        <div class="card summary-card">
+          <span class="summary-icon">🚀</span>
+          <div><h3>Google Antigravity</h3><p>エージェント・ファーストIDE。3サーフェス統合と無料プレビューでAI開発の民主化を推進。</p></div>
+        </div>
+        <div class="card summary-card">
+          <span class="summary-icon">🤖</span>
+          <div><h3>Claude Code Skills & Agent Teams</h3><p>再利用可能なSkillsとマルチエージェント協調。16エージェントで10万行Cコンパイラ構築の実績。</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="fi fd4 mt-28">
+      <div class="keyword-box">
+        共通するキーワード: <span class="c-bl">エージェント</span> × <span class="c-pk">マルチモーダル</span> × <span class="c-gr">自律性</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SLIDE 17: SOURCES ========== -->
+<section class="slide" id="s17">
+  <div class="sc">
+    <div class="label bl fi">Sources</div>
+    <h2 class="title title-sm fi fd1">参考ソース</h2>
+    <div class="g g2 fi fd2 sources">
+      <div>
+        <div class="source-label or">OpenClaw</div>
+        <div>openclaw.ai | GitHub openclaw/openclaw | CNBC | Nature | Cisco Research | DigitalOcean | TechCrunch | Pragmatic Engineer</div>
+        <div class="source-label pk mt-12">Seedance 2.0</div>
+        <div>ByteDance Seed Team | PetaPixel | The Decoder | WebProNews | The Information | WaveSpeed AI | SCMP</div>
+      </div>
+      <div>
+        <div class="source-label bl">Antigravity</div>
+        <div>Google Developers Blog | BayTech Consulting | The New Stack | Index.dev | KDnuggets | Codecademy</div>
+        <div class="source-label pu mt-12">Claude Code</div>
+        <div>Anthropic Blog | Claude Code Docs | TechCrunch | GitHub anthropics/claude-code | Addy Osmani Blog</div>
+        <div class="source-label default mt-12">General</div>
+        <div>MIT Technology Review | IBM Think | TechCrunch | Microsoft News | Google Cloud | EU AI Act Portal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
